@@ -74,8 +74,10 @@ Browser → FastAPI → MySQL. The reservation service locks the event row, chec
 
 **Tool:** ChatGPT, including the Dot chat and voice guidance.
 
-- **Design and implementation:** ChatGPT helped turn the requirements into a React, FastAPI and MySQL implementation, draft the interface and API code, and explain the database connection, seat locking, and OTP flow.
-- **Debugging and tests:** ChatGPT helped troubleshoot the booking-history blank screen, coordinate the frontend and backend fixes, and draft automated regression tests for signup, sessions, reservation conflicts, and show cancellation.
+**Extent:** ChatGPT generated the application implementation and automated test code. The developer directed the features and changes, configured and ran the project locally, and manually checked selected flows. This repository does not present the implementation as independently written.
+
+- **Design and implementation:** ChatGPT generated the React interface and FastAPI/MySQL code from the requested features and revisions, and explained the database connection, seat locking, and OTP flow.
+- **Debugging and tests:** ChatGPT helped troubleshoot the booking-history blank screen, coordinate the frontend and backend fixes, and generated automated regression tests for signup, sessions, reservation conflicts, and show cancellation.
 - **Manual checks:** The developer configured MySQL and email locally and reported verifying OTP delivery, booking a seat, cancelling a reservation, and seeing the released seat available again. These are separate from automated tests; cloud email delivery and public deployment are not claimed.
 - **Workflow reflection:** AI made it faster to try interface and implementation changes. It did not remove the need to check the actual local environment: the booking-history fix depended on restarting FastAPI with the matching backend files. Local testing was necessary to distinguish a code change from a working feature.
 
