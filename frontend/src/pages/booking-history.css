@@ -1,0 +1,61 @@
+/* Scoped to My Bookings. Uses the same plum and peach as Explore. */
+.td-history {
+  --hist-panel:#231a2b;
+  --hist-line:#563e59;
+  --hist-muted:#d4c1d7;
+  --hist-cream:#fff3ea;
+  --hist-peach:#ffc58f;
+  display:grid;gap:1rem;max-width:64rem;margin-inline:auto;
+}
+.td-history-banner {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;overflow:hidden;
+  border-radius:1.3rem;border:1px solid var(--hist-line);padding:clamp(1.15rem,4vw,2rem);
+  background:radial-gradient(ellipse at right,#7c3a53 0,transparent 63%),linear-gradient(135deg,#291a38,#3a213d);
+  color:var(--hist-cream);
+}
+.td-history-banner h1 {margin:.35rem 0 .5rem;font:normal clamp(2.2rem,7vw,4rem)/1 Georgia,serif;letter-spacing:-.05em;}
+.td-history-kicker {color:var(--hist-peach);font:700 .7rem/1.4 ui-monospace,monospace;letter-spacing:.13em;}
+.td-history-account {color:#ead7e9;overflow-wrap:anywhere;font-size:.85rem;}
+.td-history-account strong {color:var(--hist-cream);}
+.td-history-mark {flex-shrink:0;width:min(20%,8rem);stroke:#ffdabb;stroke-width:1.8;transform:rotate(-11deg);opacity:.82;}
+.td-history-tools {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;justify-content:space-between;}
+.td-history-toggle {display:flex;flex-wrap:wrap;gap:.25rem;border:1px solid var(--hist-line);border-radius:.75rem;padding:.25rem;background:#17101e;}
+.td-history-toggle button,.td-history-refresh,.td-ticket-actions button {
+  min-height:2.65rem;padding:.4rem .75rem;border-radius:.55rem;color:var(--hist-cream);font-size:.86rem;font-weight:650;
+}
+.td-history-toggle button:hover:not(:disabled):not([aria-pressed="true"]),.td-history-refresh:hover:not(:disabled),.td-ticket-actions button:hover:not(:disabled) {background:#4a304c;}
+.td-history-toggle button[aria-pressed="true"] {color:#322033;background:var(--hist-peach);}
+.td-history-refresh {border:1px solid var(--hist-line);background:var(--hist-panel);}
+.td-history-refresh span {margin-right:.22rem;}
+.td-ticket-list {display:grid;gap:.8rem;}
+.td-history-ticket {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(10.5rem,.38fr);overflow:hidden;
+  border:1px solid var(--hist-line);border-radius:1.05rem;background:var(--hist-panel);
+}
+.td-ticket-info,.td-ticket-stub {display:grid;gap:.4rem;min-width:0;padding:clamp(.95rem,3vw,1.25rem);}
+.td-ticket-info h2 {font-size:clamp(1.1rem,3.5vw,1.45rem);line-height:1.2;overflow-wrap:anywhere;}
+.td-ticket-date,.td-ticket-actions p {color:var(--hist-muted);font-size:.82rem;overflow-wrap:anywhere;}
+.td-history-seats {display:flex;align-items:center;flex-wrap:wrap;gap:.32rem;margin-top:.15rem;font-size:.75rem;color:var(--hist-muted);}
+.td-history-seats b {background:#43304a;color:#ffdfbe;padding:.15rem .42rem;border-radius:.3rem;}
+.td-ticket-stub {align-content:center;border-left:1px dashed #795e7b;background:#2b2032;}
+.td-ticket-status {display:flex;flex-wrap:wrap;gap:.35rem;}
+.td-ticket-badge {display:inline-block;padding:.2rem .5rem;border-radius:2rem;font-size:.7rem;font-weight:750;border:1px solid transparent;}
+.td-ticket-badge.is-reserved {color:#bdf3dc;background:#193731;border-color:#4a6e61;}
+.td-ticket-badge.is-cancelled {color:#ffd0d9;background:#492636;border-color:#7d4a5f;}
+.td-ticket-badge.is-past {color:#edd9f0;background:#3a2a40;border-color:#674d70;}
+.td-ticket-price small {display:block;color:var(--hist-muted);font-size:.7rem;margin-top:.2rem;}
+.td-ticket-price strong {display:block;font-size:1.25rem;color:var(--hist-cream);font-variant-numeric:tabular-nums;}
+.td-ticket-actions {
+  grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:.6rem .85rem;border-top:1px solid var(--hist-line);
+}
+.td-ticket-actions p {flex:1 1 15rem;margin-inline:.15rem;}
+.td-ticket-actions .td-ticket-cancel {background:#492636;color:#ffd0d9;border:1px solid #865263;}
+.td-ticket-actions .td-ticket-link {background:#342539;border:1px solid var(--hist-line);}
+.td-history-empty,.td-history-notice {border:1px dashed var(--hist-line);border-radius:.85rem;padding:1rem;background:var(--hist-panel);color:var(--hist-muted);}
+.td-history-empty h2 {font-size:1rem;color:var(--hist-cream);margin-bottom:.25rem;}
+.td-history-notice {border-style:solid;color:#bdf3dc;}
+@media (max-width:540px) {
+  .td-history-ticket {grid-template-columns:minmax(0,1fr);}
+  .td-ticket-stub {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem;border-left:0;border-top:1px dashed #795e7b;}
+  .td-history-mark {width:2.9rem;}
+}

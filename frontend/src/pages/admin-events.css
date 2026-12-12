@@ -1,0 +1,54 @@
+/* Admin styling matches the Ticket Desk plum and peach palette. */
+.td-admin {
+  --adm-panel:#241a2b;--adm-line:#513a56;--adm-muted:#d9c7da;--adm-peach:#ffc58f;
+  display:grid;gap:1rem;
+}
+.td-admin-banner {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:clamp(1.1rem,4vw,2rem);
+  border:1px solid var(--adm-line);border-radius:1.25rem;color:#fff3eb;
+  background:radial-gradient(ellipse at right,#75354f,transparent 65%),linear-gradient(135deg,#2d1a3a,#412640);
+}
+.td-admin-eyebrow {color:var(--adm-peach);font:700 .68rem/1.4 ui-monospace,monospace;letter-spacing:.13em;overflow-wrap:anywhere;text-transform:uppercase;}
+.td-admin-banner h1 {font:normal clamp(2.05rem,6vw,3.85rem)/.95 Georgia,serif;letter-spacing:-.05em;margin:.45rem 0 .68rem;}
+.td-admin-banner div>p:last-child,.td-admin-card p:not(.td-admin-eyebrow) {font-size:.84rem;color:var(--adm-muted);}
+.td-admin-metric {display:grid;gap:.2rem;padding:.55rem .85rem;border:1px solid #d1a2845e;border-radius:.75rem;background:#2816299c;}
+.td-admin-metric strong {color:var(--adm-peach);font-size:1.55rem;line-height:1;}
+.td-admin-metric span {color:#edd7e7;font-size:.7rem;}
+.td-admin-layout {display:grid;grid-template-columns:minmax(18rem,.72fr) minmax(0,1fr);gap:1rem;align-items:start;}
+.td-admin-form,.td-admin-card,.td-admin-empty {
+  border:1px solid var(--adm-line);border-radius:.95rem;background:var(--adm-panel);
+}
+.td-admin-form {display:grid;gap:.75rem;padding:1.05rem;min-width:0;}
+.td-admin-form :is(input,textarea) {border-color:#765a7c;background:#180f20;min-width:0;}
+.td-admin-form input[type="datetime-local"] {color-scheme:dark;}
+.td-admin-form :is(input,textarea):focus-visible {outline:2px solid var(--adm-peach);outline-offset:1px;}
+.td-admin-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;}
+.td-admin-list {display:grid;gap:.7rem;min-width:0;}
+.td-admin-toolbar,.td-admin-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;}
+.td-admin-toolbar {justify-content:space-between;}
+.td-admin-toolbar [role="group"] {display:flex;gap:.35rem;flex-wrap:wrap;}
+.td-admin-action {padding:.44rem .66rem;min-height:2.6rem;border-radius:.55rem;border:1px solid #654967;background:#34253b;color:#fff1eb;font-size:.82rem;font-weight:700;}
+.td-admin-action:hover:not(:disabled):not([aria-pressed="true"]) {background:#4d3352;}
+.td-admin-action[aria-pressed="true"],.td-admin-action.td-admin-primary {background:var(--adm-peach);border-color:var(--adm-peach);color:#312033;}
+.td-admin-action.td-admin-primary:hover:not(:disabled) {background:#ffe0bd;}
+.td-admin-action.td-admin-danger {color:#ffd4dd;border-color:#8f4d65;background:#492638;}
+.td-admin-card {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem;padding:.85rem 1rem;}
+.td-admin-card-body {display:grid;gap:.28rem;}
+.td-admin-card h3 {font-size:1.15rem;line-height:1.2;font-weight:750;overflow-wrap:anywhere;}
+.td-admin-status {align-self:start;padding:.24rem .48rem;border-radius:99px;font-size:.69rem;font-weight:700;color:#eed9f0;border:1px solid #715676;background:#39293d;}
+.td-admin-status.is-live {color:#bff1dc;border-color:#4a6d60;background:#1a352f;}
+.td-admin-card-foot {grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem;border-top:1px solid var(--adm-line);padding-top:.6rem;}
+.td-admin-empty,.td-admin-notice {padding:.85rem;color:var(--adm-muted);}
+.td-admin-notice {border:1px solid #477567;border-radius:.7rem;background:#1b342f;color:#caf5e4;}
+.td-admin-dialog {
+  color:#fff0e8;background:var(--adm-panel);margin:auto;width:min(calc(100% - 2rem),30rem);padding:1.25rem;border:1px solid var(--adm-line);border-radius:1rem;
+}
+.td-admin-dialog[open] {display:grid;gap:.75rem;}
+.td-admin-dialog::backdrop {background:#08050ccf;}
+.td-admin-dialog p:not(.error) {color:var(--adm-muted);}
+.td-admin-dialog p.td-admin-delete-name {color:var(--adm-peach);font-weight:750;overflow-wrap:anywhere;}
+@media(max-width:780px){.td-admin-layout{grid-template-columns:minmax(0,1fr);}}
+
+.td-admin-dialog {max-height:calc(100dvh - 2rem);overflow:auto;}
+.td-admin-reason {display:block;width:100%;margin-top:.35rem;border:1px solid #765a7c;border-radius:.55rem;background:#180f20;padding:.55rem;}
+.td-admin-email-preview {display:grid;gap:.35rem;padding:.65rem;border:1px solid var(--adm-line);border-radius:.65rem;overflow-wrap:anywhere;font-size:.82rem;}
